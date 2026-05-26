@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ ALERT: SYSTEM CRITICAL ⚠️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            background-color: #030303;
+            color: #ffffff;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        /* شاشة البدء المجبرة لتفعيل الصوت والفول سكرين */
+        #barrier {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            color: #ff0000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            font-size: 1.8rem;
+            cursor: pointer;
+            border: 5px solid #ff0000;
+        }
+
+        .glitch-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff0055;
+            text-shadow: 0 0 20px #ff0000;
+            margin-bottom: 10px;
+            animation: shake 0.4s infinite alternate;
+        }
+
+        /* العداد التنازلي بستايل عسكري/رقمي مخيف */
+        .timer-box {
+            display: flex;
+            gap: 25px;
+            margin: 20px 0;
+            background: rgba(255, 0, 0, 0.02);
+            padding: 30px;
+            border-top: 1px dashed #ff003c;
+            border-bottom: 1px dashed #ff003c;
+        }
+
+        .unit {
+            text-align: center;
+        }
+
+        .num {
+            font-size: 5.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 900;
+            color: #ff003c;
+            text-shadow: 0 0 15px rgba(255, 0, 60, 0.8);
+            display: block;
+        }
+
+        .label {
+            font-size: 1.1rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        /* حاوية الرسائل الدزايرية */
+        #dz-psychology {
+            font-size: 2.2rem;
+            color: #fff;
+            font-weight: bold;
+            margin-top: 20px;
+            min-height: 80px;
+            max-width: 800px;
+            line-height: 1.6;
+            text-shadow: 0 0 8px rgba(255,255,255,0.3);
+        }
+
+        .sub-text {
+            color: #666;
+            font-size: 1.3rem;
+            margin-top: 5px;
+        }
+
+        /* أزرار الخدع النفسية */
+        .btn-container {
+            margin-top: 40px;
+            position: relative;
+            width: 300px;
+            height: 60px;
+        }
+
+        #run-away-btn {
+            position: absolute;
+            padding: 12px 30px;
+            background: #ff003c;
+            color: #fff;
+            border: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff003c;
+            transition: all 0.1s ease;
+        }
+
+        /* أنميشن الاهتزاز الفيروسي */
+        @keyframes shake {
+            0% { transform: translate(0, 0) cubic-bezier(0.1, 0.85, 0.25, 1); }
+            50% { transform: translate(-3px, 2px); }
+            100% { transform: translate(3px, -2px); }
+        }
+
+        /* تأثير الفلاش المرعب العشوائي */
+        .flash-active {
+            animation: flashBg 0.2s ease-out;
+        }
+
+        @keyframes flashBg {
+            0% { background-color: #000; }
+            50% { background-color: #3a0000; }
+            100% { background-color: #030303; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الجدار الملعون -->
+    <div id="barrier">
+        <p class="glitch-title">⚠️ خرق في نظام الحماية ⚠️</p>
+        <p>اضغطي هنا لفحص ملفات البكالوريا الخاصة بك فورا</p>
+        <p style="font-size: 1rem; color: #555;">[انقر لتشغيل التقرير الأمني للـ BAC]</p>
+    </div>
+
+    <div class="glitch-title">الوقت ينفذ والحقيقة تقترب</div>
+    <div class="sub-text">باقي على امتحان بكالوريا 2026:</div>
+
+    <!-- العداد -->
+    <div class="timer-box">
+        <div class="unit"><span class="num" id="d">00</span><span class="label">يوم</span></div>
+        <div class="unit"><span class="num" id="h">00</span><span class="label">ساعة</span></div>
+        <div class="unit"><span class="num" id="m">00</span><span class="label">دقيقة</span></div>
+        <div class="unit"><span class="num" id="s">00</span><span class="label">ثانية</span></div>
+    </div>
+
+    <!-- عبارات الرعب النفسي بالدارجة الدزايرية -->
+    <div id="dz-psychology">جاري تحليل نسبة الفشل...</div>
+
+    <!-- زر الهروب المستحيل -->
+    <div class="btn-container">
+        <button id="run-away-btn">إغلاق الصفحة والهروب</button>
+    </div>
+
+    <script>
+        // ضبط تاريخ الباك الرسمي التقريبي (7 جوان 2026)
+        const targetDate = new Date("June 7, 2026 08:00:00").getTime();
+
+        // عبارات الصدمة بالدزايرية (تتبدل كل 4 ثواني مع فلاش خفيف)
+        const dzPhrases = [
+            "الناس راهي تبلع في الكتوبة وتعاود.. وأنتِ مزالك تضيعي في الدقائق!",
+            "تخيلي نهار الغُزيلطا.. الحومة كامل تزغرت وأنتِ تشوفي في الحيط وتبكي.",
+            "فاطمة بنت خالتك تجيبو بـ 15 وأنتِ يقعدوا يشوفوا فيك بـ الشماتة والشفقة!",
+            "تخيلي وجه بابا ويما نهار النتائج كي يشوفو كلمة 'راسب'.. بهدلة قدام لافامي.",
+            "مستقبلك راهو يتبخر ثانية ورا ثانية.. نوضي تقراي يا الفنيانة!",
+            "لي راهم حابين الميدسين واللانفورتيك راهم سهرانين درك، وأنتِ واش درتي؟",
+            "المعدل: 09.99.. تخيلي يخصك 0.01 على الجال تيكتوك وفايسبوك!",
+            "أستاذ الفلسفة والـ Math راهم يوجدو في الفخاخ.. هل أنتِ واجدة ولا تكذبي على روحك؟"
+        ];
+
+        // مجمع الصوتيات المدمج لإنتاج رعب سمعي بدون ملفات خارجية
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playHeartbeat() {
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(55, audioCtx.currentTime); // تردد منخفض يسبب القلق والتوتر
+            gain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+        }
+
+        function playDrone() {
+            let osc = audioCtx.createOscillator();
+            let gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(80, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.8);
+        }
+
+        // تشغيل الرعب عند الضغط على الجدار واختفاء الجدار + Fullscreen
+        document.getElementById('barrier').addEventListener('click', function() {
+            this.style.display = 'none';
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen();
+            }
+            // إطلاق الأصوات الدورية
+            setInterval(playHeartbeat, 850); // نبضات قلب سريعة
+            setInterval(playDrone, 1500);    // صوت أنين الخلفية
+        });
+
+        // تغيير العبارات الدزايرية مع تأثير الفلاش
+        let index = 0;
+        setInterval(() => {
+            document.body.classList.add('flash-active');
+            setTimeout(() => document.body.classList.remove('flash-active'), 200);
+            
+            document.getElementById('dz-psychology').innerText = dzPhrases[index];
+            index = (index + 1) % dzPhrases.length;
+        }, 4000);
+
+        // حساب وقت العداد
+        setInterval(function() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("d").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("h").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("m").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("s").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        // خدعة الزر الهارب (مستحيل تضغط عليه)
+        const runBtn = document.getElementById('run-away-btn');
+        runBtn.addEventListener('mouseover', function() {
+            const x = Math.random() * (window.innerWidth - this.clientWidth - 50);
+            const y = Math.random() * (window.innerHeight - this.clientHeight - 50);
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+        });
+        runBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert("الهروب لن ينقذك من كابوس البكالوريا!");
+        });
+    </script>
+</body>
+</html>
